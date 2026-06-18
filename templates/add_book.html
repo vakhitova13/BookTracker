@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить книгу{% endblock %}
+
+{% block content %}
+    <h2>➕ Добавить новую книгу</h2>
+    
+    <form method="post" style="max-width: 600px;">
+        <div class="form-group">
+            <label for="title">Название книги *</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="author">Автор *</label>
+            <input type="text" id="author" name="author" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="genre">Жанр</label>
+            <input type="text" id="genre" name="genre" placeholder="Например: Фантастика, Роман, Детектив...">
+        </div>
+        
+        <div class="form-group">
+            <label for="pages">Количество страниц</label>
+            <input type="number" id="pages" name="pages" min="0" value="0">
+        </div>
+        
+        <div class="form-group">
+            <label for="status">Статус</label>
+            <select id="status" name="status">
+                <option value="Хочу прочитать">Хочу прочитать</option>
+                <option value="Читаю">Читаю</option>
+                <option value="Прочитано">Прочитано</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="rating">Оценка (1-5) — необязательно</label>
+            <select id="rating" name="rating">
+                <option value="0">Нет оценки</option>
+                <option value="1">⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+            </select>
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+{% endblock %}
