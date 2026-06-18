@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+    <div style="max-width: 700px; margin: 0 auto;">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary" style="margin-bottom: 20px;">← Назад к списку</a>
+        
+        <div style="background: #f7fafc; padding: 30px; border-radius: 12px;">
+            <h2 style="font-size: 32px; margin-bottom: 5px;">{{ book.title }}</h2>
+            <p style="font-size: 18px; color: #4a5568; margin-bottom: 20px;">✍️ {{ book.author }}</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                <div>
+                    <strong>📂 Жанр:</strong>
+                    <span>{{ book.genre or 'Не указан' }}</span>
+                </div>
+                <div>
+                    <strong>📄 Страниц:</strong>
+                    <span>{{ book.pages or 0 }}</span>
+                </div>
+                <div>
+                    <strong>📊 Статус:</strong>
+                    <span class="book-status 
+                        {% if book.status == 'Хочу прочитать' %}status-want
+                        {% elif book.status == 'Читаю' %}status-reading
+                        {% else %}status-read{% endif %}">
+                        {{ book.status }}
+                    </span>
+                </div>
+                <div>
+                    <strong>⭐ Оценка:</strong>
+                    <span>
+                        {% if book.rating %}
+                            {% for i in range(book.rating) %}⭐{% endfor %}
+                        {% else %}
+                            Не оценено
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            
+            <div style="color: #718096; font-size: 14px; border-top: 1px solid #e2e8f0; padding-top: 15px;">
+                <div>📅 Добавлена: {{ book.created_at }}</div>
+                {% if book.updated_at %}
+                    <div>🔄 Обновлена: {{ book.updated_at }}</div>
+                {% endif %}
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <a href="{{ url_for('edit_book', book_id=book.id) }}" class="btn btn-warning">✏️ Редактировать</a>
+                <form method="post" action="{{ url_for('delete_book', book_id=book.id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить книгу?')">🗑️ Удалить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
